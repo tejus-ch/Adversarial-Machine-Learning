@@ -10,3 +10,6 @@ Adversarial-Machine-Learning/
 ├── Personal/
 └── Research related/
 ```
+- CTF/: Dockerized AML labs for hands-on Capture-The-Flag challenges.
+- Personal/: Personal experiments on adversarial ML, including the code and models used.
+- Research-Related/: Implementations of adversarial ML attacks from security research, with citations to the original papers.
