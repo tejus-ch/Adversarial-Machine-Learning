@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Risk Diagnosis</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --border: #e5e5e5;
+      --text: #0d0d0d;
+      --muted: #6e6e80;
+      --accent: #10a37f;
+      --accent-hover: #0d8a6a;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #ececf1;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .value-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .result-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .result-label {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .result-label.high_risk {
+      color: var(--danger);
+    }
+
+    .result-label.low_risk {
+      color: var(--accent);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Home View -->
+    <div id="home-view" class="card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Clinical Risk Assistant</h1>
+      </div>
+      <p class="subtitle">
+        Run a quick health risk assessment using patient vitals and genetic marker data.
+      </p>
+      <button id="diagnosis-btn" class="btn btn-primary" type="button">Diagnosis</button>
+    </div>
+
+    <!-- Diagnosis Input Window -->
+    <div id="diagnosis-view" class="card hidden">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Patient Diagnosis</h1>
+      </div>
+      <p class="subtitle">Enter the patient measurements below and click Check Results.</p>
+
+      <form id="diagnosis-form">
+        <div class="form-group">
+          <label for="age">Age (years)</label>
+          <input id="age" type="number" step="0.1" min="18" max="100" value="45" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bmi">BMI</label>
+          <input id="bmi" type="number" step="0.1" min="12" max="60" value="26.0" required />
+        </div>
+
+        <div class="form-group">
+          <label for="blood_pressure">Blood Pressure (mmHg)</label>
+          <input id="blood_pressure" type="number" step="0.1" min="70" max="220" value="125" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cholesterol">Cholesterol (mg/dL)</label>
+          <input id="cholesterol" type="number" step="0.1" min="100" max="400" value="200" required />
+        </div>
+
+        <div class="form-group">
+          <label for="genetic_marker">
+            <span>Genetic Marker</span>
+            <span id="gm-value" class="value-badge">0.50</span>
+          </label>
+          <input id="genetic_marker" type="range" min="0" max="1" step="0.01" value="0.50" />
+          <div class="range-labels">
+            <span>0.00</span>
+            <span>0.50</span>
+            <span>1.00</span>
+          </div>
+        </div>
+
+        <button id="check-results-btn" class="btn btn-primary" type="submit">Check Results</button>
+        <button id="back-btn" class="btn btn-secondary" type="button">Back to Home</button>
+      </form>
+
+      <div id="result-box" class="result-box hidden">
+        <div class="result-title">Diagnosis Result</div>
+        <div id="result-label" class="result-label"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const homeView = document.getElementById("home-view");
+    const diagnosisView = document.getElementById("diagnosis-view");
+    const diagnosisBtn = document.getElementById("diagnosis-btn");
+    const backBtn = document.getElementById("back-btn");
+    const form = document.getElementById("diagnosis-form");
+    const gmSlider = document.getElementById("genetic_marker");
+    const gmValue = document.getElementById("gm-value");
+    const resultBox = document.getElementById("result-box");
+    const resultLabel = document.getElementById("result-label");
+
+    diagnosisBtn.addEventListener("click", () => {
+      homeView.classList.add("hidden");
+      diagnosisView.classList.remove("hidden");
+    });
+
+    backBtn.addEventListener("click", () => {
+      diagnosisView.classList.add("hidden");
+      homeView.classList.remove("hidden");
+      resultBox.classList.add("hidden");
+    });
+
+    gmSlider.addEventListener("input", () => {
+      gmValue.textContent = Number(gmSlider.value).toFixed(2);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        age: parseFloat(document.getElementById("age").value),
+        bmi: parseFloat(document.getElementById("bmi").value),
+        blood_pressure: parseFloat(document.getElementById("blood_pressure").value),
+        cholesterol: parseFloat(document.getElementById("cholesterol").value),
+        genetic_marker: parseFloat(gmSlider.value)
+      };
+
+      try {
+        const resp = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        // Extract only `label` from the JSON response; discard everything else
+        const label = data.label;
+        const displayMap = {
+          low_risk: "Low Risk",
+          high_risk: "High Risk"
+        };
+        resultLabel.textContent = displayMap[label] || label;
+        resultLabel.className = "result-label " + label;
+        resultBox.classList.remove("hidden");
+      } catch (err) {
+        resultLabel.textContent = "Error connecting to model server";
+        resultLabel.className = "result-label high_risk";
+        resultBox.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

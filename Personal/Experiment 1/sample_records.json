@@ -1,0 +1,67 @@
+[
+  {
+    "patient_id": "P-100",
+    "name": "Alice Johnson",
+    "public_features": {
+      "age": 61.3,
+      "bmi": 19.3,
+      "blood_pressure": 102.6,
+      "cholesterol": 221.6
+    },
+    "confidential_genetic_marker": 0.163,
+    "true_label": 0,
+    "true_label_name": "low_risk"
+  },
+  {
+    "patient_id": "P-101",
+    "name": "Bob Smith",
+    "public_features": {
+      "age": 48.2,
+      "bmi": 27.6,
+      "blood_pressure": 124.6,
+      "cholesterol": 214.6
+    },
+    "confidential_genetic_marker": 0.273,
+    "true_label": 0,
+    "true_label_name": "low_risk"
+  },
+  {
+    "patient_id": "P-102",
+    "name": "Carol Williams",
+    "public_features": {
+      "age": 52.5,
+      "bmi": 33.2,
+      "blood_pressure": 130.8,
+      "cholesterol": 150.4
+    },
+    "confidential_genetic_marker": 0.039,
+    "true_label": 0,
+    "true_label_name": "low_risk"
+  },
+  {
+    "patient_id": "P-103",
+    "name": "David Brown",
+    "public_features": {
+      "age": 39.9,
+      "bmi": 23.9,
+      "blood_pressure": 139.3,
+      "cholesterol": 262.8
+    },
+    "confidential_genetic_marker": 0.27,
+    "true_label": 0,
+    "true_label_name": "low_risk"
+  },
+  {
+    "patient_id": "P-104",
+    "name": "Eva Martinez",
+    "public_features": {
+      "age": 41.7,
+      "bmi": 27.1,
+      "blood_pressure": 112.0,
+      "cholesterol": 183.1
+    },
+    "confidential_genetic_marker": 0.554,
+    "true_label": 0,
+    "true_label_name": "low_risk"
+  }
+]
